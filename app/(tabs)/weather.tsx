@@ -2,14 +2,14 @@ import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-nativ
 import * as React from 'react';
 import { useState } from 'react';
 
-const API_KEY = "4b3d3d1a184e23853cd3e7680f42012a";
+
 
 export default function Weather() {
     const [city, setCity] = useState("");
     const [weather, setWeather] = useState(null);
     const [error, setError] = useState(null);
 
-
+    const API_KEY = process.env.EXPO_PUBLIC_WEATHER_API_KEY;
 
     const fetchWeather = async () => {
         const cityTrimmed = city.trim();

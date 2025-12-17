@@ -1,4 +1,4 @@
-import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Image } from 'react-native';
 import * as React from 'react';
 import { useState } from 'react';
 
@@ -8,7 +8,7 @@ export default function Weather() {
     const [city, setCity] = useState("");
     const [weather, setWeather] = useState(null);
     const [error, setError] = useState(null);
-
+    const [imagePath, setImagePath] = useState("")
     const API_KEY = process.env.EXPO_PUBLIC_WEATHER_API_KEY;
 
     const fetchWeather = async () => {
@@ -21,10 +21,11 @@ export default function Weather() {
             const url = `https://api.openweathermap.org/data/2.5/weather?q=${cityTrimmed},se&units=metric&appid=${API_KEY}`;
             const res = await fetch(url);
             const data = await res.json();
-            console.log(data);
+            console.log(data.weather[0].icon);
 
             if (res.ok) {
                 setWeather(data);
+                setImagePath(require('@/assets/images/images/10d_t.png'))
             } else {
                 setError("Staden finns inte!");
                 setWeather(null);
@@ -57,9 +58,11 @@ export default function Weather() {
 
             {weather && (
                 <View style={styles.result}>
+
                     <Text style={styles.city}>{weather.name}</Text>
                     <Text style={styles.temp}>{weather.main.temp} °C</Text>
                     <Text style={styles.desc}>{weather.weather[0].description}</Text>
+                    <Image source={imagePath}></Image>
                 </View>
             )}
         </View>
